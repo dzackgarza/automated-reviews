@@ -181,11 +181,11 @@ Related remediation: `REMEDIATE.EXPLICIT_STATE_MODEL`
 Category: Proof and Test Integrity
 
 Rule: Tests and QC paths must prove owned behavior through real boundaries.
-Smoke, diagnostic, import, constructor, coverage-only, no-crash, and status-only checks carry no proof burden.
+Smoke, diagnostic, import, constructor, coverage-only, no-crash, status-only, and absence-only behavioral checks carry no proof burden: asserting only that a historical defect or never-valid behavior does not occur lets every other wrong implementation pass.
 
-Invalid local fixes: Renaming a fake test to smoke; keeping non-proof checks in proof paths; citing coverage as correctness.
+Invalid local fixes: Renaming a fake test to smoke; keeping non-proof checks in proof paths; citing coverage as correctness; keeping absence-only regression checks instead of asserting the presence of the correct owned behavior.
 
-Detection handles: `NON-PROOF-TESTS`, `SMOKE-TEST`, `LA-NO-THROW`, `LA-IMPORT`, `NO-CRASH-PROOF`
+Detection handles: `NON-PROOF-TESTS`, `SMOKE-TEST`, `LA-NO-THROW`, `LA-IMPORT`, `NO-CRASH-PROOF`, `LA-ABSENCE-PROOF`
 
 Related remediation: `REMEDIATE.REAL_PROOF_LOOP`
 

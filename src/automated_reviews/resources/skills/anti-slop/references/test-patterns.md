@@ -14,6 +14,8 @@ That file is the central catalog for developer-controlled assertions, regex meta
 
 - **[ CONTENT-FREE ]** Content-Free Verification
 
+- **[ ABSENCE-PROOF ]** Absence-of-Bug / Never-Valid Behavior Assertions
+
 - **[ TAUTOLOGICAL ]** Tautological Testing
 
 - **[ MOCK-FIRST ]** Mock-First Evasion
@@ -53,6 +55,37 @@ def test_items():
     # Proves the first item is the exact expected entity
     assert items[0] == ExpectedItem(...)
 ```
+
+## **[ ABSENCE-PROOF ]** Absence-of-Bug / Never-Valid Behavior Assertions
+
+Tests that assert only that one historical defect or a behavior that never should have existed does not occur (`[LA-ABSENCE-PROOF]`).
+They pass when the implementation is wrong in any other way, turning the suite into a record of past mistakes rather than a specification of correct behavior.
+
+**Bad:**
+
+```python
+def test_score_not_old_bug():
+    # Slop: fails only on -1; any other wrong score passes
+    assert compute_score(input_payload) != -1
+
+def test_rendered_has_no_nan():
+    # Slop: empty string or arbitrary garbage passes
+    assert "NaN" not in render_report(data)
+```
+
+**Better:**
+
+```python
+def test_score_matches_expected_value():
+    # Fails on -1 and on any other wrong score
+    assert compute_score(input_payload) == 42
+
+def test_rendered_report_matches_expected_output():
+    # Fails on "NaN" and on any other wrong rendering
+    assert render_report(data) == expected_report
+```
+
+Purge tests whose sole subject is a never-valid or removed behavior; if an owned contract exists underneath, replace them with positive assertions of that contract.
 
 ## **[ TAUTOLOGICAL ]** Tautological Testing
 

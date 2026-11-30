@@ -367,7 +367,9 @@ A test line is banned if it would pass when:
 
 - the code was merely reshaped to appease a reviewer;
 
-- the assertion checks existence, visibility, type, or structure without semantics.
+- the assertion checks existence, visibility, type, or structure without semantics;
+
+- the assertion checks only the absence of one historical defect or a behavior that never should have existed (e.g., `!= old_bug`, `not in output`), so any other wrong implementation still passes (`[LA-ABSENCE-PROOF]`).
 
 Project tests prove behavior.
 Global QC enforces code-shape policy.
@@ -416,6 +418,7 @@ Before keeping any assertion line, answer:
 5. Would it still pass if production stopped using the helper or artifact under test?
 
 If no plausible broken implementation is excluded, delete the line.
+An assertion that excludes only one historical failure mode or a behavior that never should have existed (`[LA-ABSENCE-PROOF]`) also fails this gate: replace it with a positive assertion of the expected owned behavior that fails if incorrect in any way, or purge the test through [Test cleanup](references/test-cleanup.md) when no owned contract exists.
 If the claim is code-shape policy, move it to global QC. If the burden remains unproved, record the proof debt; do not add a low-information assertion.
 
 * * *
@@ -510,6 +513,11 @@ It should not be a broad memorialization of incidental internal details.
 
 Regression tests are for unintentional broken behavior (bugs), not for intentional design decisions.
 Intentional feature removals, deprecations, or breaking changes do not need regression tests — these are design choices, not defects.
+
+**Assert positive correctness, not historical absence (`[LA-ABSENCE-PROOF]`):**
+A regression test must assert the presence of the correct owned behavior or invariant on the defective input so it fails if the output is incorrect in *any* way — not only in the specific historical way that incited the test (`assert result == expected`, not `assert result != old_bug` or `assert "old_garbage" not in output`).
+Do not keep tests whose only subject is asserting the absence of a behavior that never should have existed in the first place.
+Purge them through [Test cleanup](references/test-cleanup.md): replace the test with a positive assertion of the underlying owned contract when one exists, or delete it when the behavior never belonged to any owned contract.
 For bug-fix work, the first proof is end-to-end reproduction of the failing path; unit tests should follow and should be derived from the reproduced failure, not replace it.
 For E2E or full-system reproductions, save an evidence bundle in the test artifact directory:
 
@@ -927,6 +935,7 @@ Show your reasoning at each step.
 | `assert len(reps) > 0` | `assert reps[0] == Lattice([[1,0],[0,1]])` |
 | `assert str(exc) == "invalid input"` | `pytest.raises(ValueError)` |
 | `assert group.order() == len(group.list())` | `assert group.order() == 60` |
+| `assert score != -1` / `assert "NaN" not in report` | `assert score == 42` / `assert report == expected_report` |
 | `mock_api.return_value = 42` | [Direct call to actual API/Method] |
 
 * * *

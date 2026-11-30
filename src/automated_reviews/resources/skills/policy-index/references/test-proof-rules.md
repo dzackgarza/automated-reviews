@@ -37,6 +37,8 @@ The pattern is banned whenever the assertion:
 
 - catches or expects `AssertionError` as product behavior instead of treating assertions as provable state claims;
 
+- asserts only the absence of a specific historical defect or never-valid behavior instead of asserting the presence of the correct owned behavior (would pass if wrong in any other way);
+
 - would pass on arbitrary non-empty junk.
 
 Variable names in examples are intentionally generic: `result`, `items`, `output_path`, `config_path`, `source`, `status`, `payload`, `boundary`, `helper`, `fallback`. They gesture at the general shape.
@@ -132,6 +134,8 @@ These are banned regardless of language:
 - **[LA-TIMING-PERF]** timing/performance assertion in ordinary tests — `POLICY.NO_SMOKE_PROOF`
 
 - **[LA-NO-CONSOLE-ERRORS]** "no console errors" as sole proof — `POLICY.NO_SMOKE_PROOF`
+
+- **[LA-ABSENCE-PROOF]** absence-only behavioral assertion (asserts `!= old_bug`, `not in output`, or that a never-valid behavior does not occur instead of asserting the presence of the correct owned behavior) — `POLICY.NO_SMOKE_PROOF`
 
 - **[LA-COVERED-ELSEWHERE]** "covered elsewhere" with no exact proof anchor — `POLICY.NO_SMOKE_PROOF`
 
@@ -291,6 +295,25 @@ def test_network_path(monkeypatch):
     assert load_remote_data(url)
 ```
 *Policy:* `POLICY.NO_MOCK_PROOF`.
+
+### **[PY-ABSENCE-PROOF]** Absence-of-bug / never-valid behavior assertions
+
+**Ban:**
+```python
+def test_score_not_old_bug():
+    score = compute_score(input_payload)
+    assert score != -1
+
+def test_output_lacks_historical_garbage():
+    rendered = render_document(markdown)
+    assert "NaN" not in rendered
+
+def test_removed_legacy_field_absent():
+    payload = build_payload(domain_input)
+    assert "deprecated_mode" not in payload
+```
+*Why banned:* Each assertion rules out only one historical failure mode or a behavior that never should have existed, while passing on arbitrary wrong outputs. Replace with a positive assertion of the expected owned output or invariant (`assert score == 42`, `assert rendered == expected_html`, `assert payload == expected_payload`) that fails if incorrect in any way, or delete the test if no owned contract exists.
+*Policy:* `POLICY.NO_SMOKE_PROOF`.
 
 * * *
 
@@ -456,6 +479,23 @@ test("handles bad config", () => {
 ```
 *Policy:* `POLICY.NO_EXCEPTION_CONTROL_FLOW`.
 
+### **[TS-ABSENCE-PROOF]** Absence-of-bug / never-valid behavior assertions
+
+**Ban:**
+```ts
+test("rendered output does not contain old bug", () => {
+  const html = render(markdown);
+  expect(html).not.toContain("undefined");
+});
+
+test("result is not stale sentinel", () => {
+  const result = runOwnedOperation(inputPayload);
+  expect(result).not.toBe(-1);
+});
+```
+*Why banned:* Passes on empty strings or arbitrary wrong outputs other than the single historical bug. Assert the expected rendered output or structured result positively so any wrong behavior fails.
+*Policy:* `POLICY.NO_SMOKE_PROOF`.
+
 * * *
 
 ## Rust Banned Shapes
@@ -574,6 +614,20 @@ fn renderer_uses_kill_on_drop() {
 ```
 *Policy:* `POLICY.GLOBAL_QC_AUTHORITY`.
 
+### **[RS-ABSENCE-PROOF]** Absence-of-bug / never-valid behavior assertions
+
+**Ban:**
+```rust
+#[test]
+fn output_omits_old_bug() {
+    let output = run_owned_operation(input_fixture()).unwrap();
+    assert_ne!(output.total, -1);
+    assert!(!output.body.contains("NaN"));
+}
+```
+*Why banned:* Excludes only one historical failure mode while accepting any other wrong value. Assert the exact expected output or invariant positively.
+*Policy:* `POLICY.NO_SMOKE_PROOF`.
+
 * * *
 
 ## Bash / Shell Banned Shapes
@@ -629,6 +683,16 @@ run_check >/dev/null 2>&1
 ! grep -R "fallback" src
 ```
 *Policy:* `POLICY.GLOBAL_QC_AUTHORITY`.
+
+### **[SH-ABSENCE-PROOF]** Absence-of-bug / never-valid behavior assertions
+
+**Ban:**
+```bash
+! grep -q "old_bug_token" "$output_file"
+test "$result" != "wrong_legacy_value"
+```
+*Why banned:* Passes on empty output or any other wrong value. Assert the exact expected output or structured fields positively.
+*Policy:* `POLICY.NO_SMOKE_PROOF`.
 
 * * *
 

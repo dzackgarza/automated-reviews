@@ -613,6 +613,8 @@ These assertions are banned in ordinary project tests because they do not meanin
 
 - **[LA-BANNED-CONSTRUCT-ABSENCE]** assertions for absence of banned constructs;
 
+- **[LA-ABSENCE-PROOF]** absence-only behavioral assertions (asserting that a historical bug or never-valid behavior does not occur instead of asserting the presence of the correct owned behavior);
+
 - **[LA-HELPER-BRANCH]** helper-only branch assertions;
 
 - **[LA-BOOLEAN-FORCING]** boolean branch-forcing tests;

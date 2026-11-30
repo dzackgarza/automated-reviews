@@ -48,6 +48,7 @@ A candidate is a test that one of these sources names:
 - A test with no assertion.
 - A recomputed expectation: the test computes its expected value with the code under test, or with a copy of that code.
 - An assertion on a value that the test itself supplied.
+- An absence-only behavioral test (`[LA-ABSENCE-PROOF]`): a test that asserts only the absence of one historical defect or a behavior that never should have existed, rather than the presence of the correct owned behavior.
 - A test that a Mode B audit classified as redundant, dependency-owned, type-system/internal-consistency, or private trivia.
 - A test that asserts through a mock, stub, fake, or spy (`POLICY.NO_MOCK_PROOF`).
 - A flaky test: it passes and fails on unchanged code.
@@ -97,12 +98,12 @@ Inputs per candidate:
 
 | Input | Meaning | Required evidence |
 | --- | --- | --- |
-| CF | The test cannot fail, or it checks too little. A flaky test is CF: its pass excludes no broken implementation. | The quoted line and the catalog tag or Step 1 source. |
+| CF | The test cannot fail, or it checks too little. A flaky test is CF: its pass excludes no broken implementation. An absence-only behavioral test (`[LA-ABSENCE-PROOF]`) is CF: excluding one historical defect lets every other wrong implementation pass. | The quoted line and the catalog tag or Step 1 source. |
 | B | The test is brittle: it asserts internals and fails on a refactor that keeps behavior. | The quoted line and the internal it reads. |
 | K | A contract exists: a production caller, a public entry point (CLI, API, file format, route), a written requirement, or an external system depends on the behavior. | `file:line` of the contract. |
 | D | The test repeats a kept test: same behavior, same kind of input, same level. | Both tests, `file:line`. |
 | L | Layer replay: the test proves through a mock, stub, or fake a contract that a kept test proves at a stronger boundary on the same inputs. | Both tests, and the quoted assertion of the keeper. |
-| N | A positive no-contract statement: the claim is owned elsewhere (language, dependency, type system), or the subject is trivial (a constant, a getter, pass-through code). | The owner, or the quoted trivial subject. |
+| N | A positive no-contract statement: the claim is owned elsewhere (language, dependency, type system), the subject is trivial (a constant, a getter, pass-through code), or the test's sole subject is the absence of an intentionally removed or never-valid behavior. | The owner, the quoted trivial subject, or the contract showing the behavior is removed/never-valid. |
 
 The first matching row wins:
 
@@ -133,6 +134,8 @@ Rules for the table:
   It is CF under `POLICY.NO_MOCK_PROOF`, and a contract makes it row 1: rewrite it against the real boundary.
 - A snapshot-only test is CF.
   A row 1 rewrite writes an explicit assertion with the value that the contract gives.
+- An absence-only behavioral test (`[LA-ABSENCE-PROOF]`) that exercises an owned contract is `CF and K` (row 1): rewrite it to assert the presence of the expected owned behavior or invariant from an independent source so it fails if incorrect in any way, not only in the historical failure mode that incited it.
+  If the test's sole subject is confirming the absence of a behavior that never should have existed and no owned contract is being proved, supply `N` (row 3) to delete it; if real owned behavior lives in that surface, assert that behavior positively at its owner in the same batch.
 - The six Mode B audit classes map to inputs.
   Owned substantive and boundary/interlock tests supply no input; CF or B from another Step 1 source still applies.
   Redundant tests supply D or L.
@@ -158,6 +161,7 @@ Prove by hand that each rewritten test and each merged keeper can fail.
 The mutation gate cannot show this: a test that killed nothing cannot lose a kill, and another test can hold the kills of the test you changed.
 
 1. Break the production line that the new assertion claims.
+   For a rewritten `[LA-ABSENCE-PROOF]` test, break it into a *different* wrong output (not only the historical bug) to confirm the assertion fails on any incorrect behavior.
 2. Run the test, and observe a failure for that reason.
 3. Edit the line back, and confirm that `git diff` on production paths is empty.
 
