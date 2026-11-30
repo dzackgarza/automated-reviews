@@ -11,11 +11,11 @@ default:
 
 [doc("Check staged-file syntax through the central implementation.")]
 test-commit:
-    @just -f ~/ai-review-ci/justfiles/python.just -d . test-commit
+    @ai-review-ci local-check --scope staged
 
 [doc("Check outgoing-file syntax through the central implementation.")]
 test-push:
-    @just -f ~/ai-review-ci/justfiles/python.just -d . test-push
+    @ai-review-ci local-check --scope push
 
 [doc("Run CI acceptance QC through the central implementation.")]
 test-ci:
