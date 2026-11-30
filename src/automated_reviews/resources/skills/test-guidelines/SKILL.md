@@ -596,21 +596,54 @@ For E2E or GUI-facing behavior, green proof requires attached evidence artifacts
 For persistence claims, use cross-session or cross-process checks when feasible: create state through the public boundary, reopen through a separate invocation, and assert the same owned state is present.
 This prevents in-memory stand-ins from passing tests that claim durable storage.
 
+### Focused execution and retained evidence
+
+During editing, select one exact case or one small relevant file through the repository's
+focused recipe, normally `just test-file FILE [CASE]`. A file list, regex union, shell story
+loop, parallel suite fan-out, or repeated flake trial is a broader campaign. Run such a
+campaign only when the acceptance plan requires its particular scope.
+
+Use a 60-second process bound by default. A necessary slower scenario needs its measured
+cost and explicit bound in the existing plan. Keep dependency preparation, builds,
+installation, corpus scans, and live-service campaigns separate from collection and
+preloads. Reuse prepared debug artifacts until their actual inputs change; a prose edit
+does not require a release build or provision.
+
+Run the regression once red and once after the fix. Preserve the exact selector, full
+stdout/stderr, exit status, duration, native test report, and relevant trace/screenshots.
+Inspect the first failure before another attempt; change a concrete input or diagnostic
+based on it. A timeout, missing prerequisite, or zero selected tests is not behavioral
+proof. Repair the cause instead of widening selection, extending timeouts, or hiding
+assertions. Give workers this selector, run budget, process bound, log path, and explicit
+build ownership; the coordinator reuses valid evidence rather than repeating it.
+
+Required complete acceptance remains at its declared milestone or CI boundary. Assess
+all obligations there, but rerun only evidence invalidated by changed code, tests,
+fixtures, configuration, dependencies, required environment, or governing requirements.
+No new registry is needed: keep proof at its existing issue, workflow, or artifact owner.
+
 ### Landing a red proof as its own commit
 
-The commit gate (`just test-commit`) rejects immediate correctness failures.
-The full test suite runs at `just test-push`; a deliberately failing red proof therefore still requires the sanctioned red-commit route when either local gate rejects the checkpoint.
-When the red/green workflow calls for landing a genuinely-failing red proof *before* its green fix, do NOT reach for `git commit --no-verify` — that is an unaudited bypass with no owning-issue trail.
-Use the single sanctioned, auditable route:
+The shared `test-commit` and `test-push` hooks check changed-file syntax, not behavioral
+correctness. Read the actual recipe for any additional repository-owned check. A passing
+syntax hook is compatible with a failing behavioral regression.
+
+Use the explicit focused behavioral command when recording a red proof:
 
 ```bash
-ai-review-ci red-commit --issue <owning-issue> -m "<message>"
+ai-review-ci red-commit --issue <owning-issue> \
+  --test-command 'just test-file FILE CASE' \
+  --junit-report red-proof.xml --timeout 60 -m "<message>"
 ```
 
-It runs the same gate, refuses unless the gate genuinely fails (a passing gate is not a red proof — commit normally), stamps an auditable `Red-Proof: #<issue>` trailer, and bypasses the gate for that single commit only.
-Ordinary hooks stay active for every other commit.
-Missing or invalid authorization (no owning issue, empty message, or a gate that actually passes) is rejected with a pointer back to this skill.
-This is the same route named by the pre-commit hook's rejection message and by the git-integration-workflow skill.
+The command runs against the isolated staged candidate and must produce a fresh native
+JUnit report with selected tests and a genuine assertion failure. `test-focus.py` honors
+the report destination through `AI_REVIEW_CI_JUNIT_REPORT`; another runner must receive
+its corresponding native report option. The prepared interpreter must be available to
+the staged candidate without importing unstaged source from the original checkout.
+Operational errors, stale or empty reports, and passing behavioral commands are rejected.
+The route records its `Red-Proof: #<issue>` trailer and keeps ordinary Git hooks active.
+It never uses a syntax failure or a hook bypass as a substitute for the behavioral proof.
 
 ## Live Test Data Lifecycle
 
@@ -795,11 +828,11 @@ Policy: `POLICY.NO_HELPER_PROOF`.
 
 ## Verification Rigor
 
-- **FRESH PROOF**: A claim of “tests pass” requires fresh command output from the current turn showing 0 failures.
+- **VALID PROOF**: A claim of “tests pass” names the selected scope and retained command result showing that the intended tests ran with zero failures. Reuse it while its relevant code, test, fixture, configuration, dependency, environment, and requirement inputs remain unchanged. A new chat turn, commit ID, checkbox, or unrelated formatting/prose edit does not invalidate it. Repeat affected checks when a relevant input changes; required milestone/CI acceptance still applies.
 
 - **REPRO-FIRST**: For bug claims, the end-to-end reproduction must be captured and verified before test-green is treated as proof of correction.
 
-- **RED-GREEN-REVERT**: A regression test is verified only if it fails when the fix is removed.
+- **RED-GREEN**: Preserve the meaningful pre-fix failure and the post-fix success of the same regression. That original red run proves failure without the fix. Use an isolated revert check only when the original evidence does not establish this, and preserve concurrent work.
 
 - **EPISTEMIC HUMILITY**: Stop if you use words like “probably” or “seems to”.
   Success requires empirical evidence.
@@ -818,23 +851,28 @@ If that sentence cannot be written clearly, the test is likely not well-targeted
 
 ## Comprehensive Quality Gates
 
-All code must be hard-gated by the complete three-tier suite.
-These gates are owned by the global QC system at `~/ai-review-ci` — see the [[quality-control/SKILL|quality-control]] skill.
-The project [[justfile/SKILL|justfile]] delegates to global QC and may add only domain-specific private checks per the QC Extension Gate.
+All code retains its required behavioral acceptance and quality checks.
+The global QC system at `~/ai-review-ci` owns the shared gates — see the [[quality-control/SKILL|quality-control]] skill.
+The project [[justfile/SKILL|justfile]] delegates those gates and exposes its focused test,
+selected-file static check, and explicit preparation operations. Repository-owned
+acceptance uses the same real tests and configuration as the focused path.
 
 **Do not** reconfigure these gates locally (no per-repo tool installs, no local config overrides for generic QC tools).
 The global QC system owns tool pins, configs, and invocation patterns.
 
 The tiers separate feedback latency without dropping any mandatory burden:
 
-- `test-commit`: preflight, normalization, syntax/compile, type checking, and bypass detection.
-  Repair failures directly.
+- `test-commit`: bounded staged-file syntax checks and explicitly declared cheap repository checks.
+  It performs no implicit full-suite run, build, dependency installation, or provisioning.
 
-- `test-push`: the commit gate plus the full project-owned test suite.
-  Ordinary test failures remain direct implementation work.
+- `test-push`: bounded outgoing-file checks. Syntax success establishes syntax only;
+  unsupported file types are unexamined, not validated. Let Git run its hook once rather
+  than manually stacking gate calls around the push.
 
-- `test-ci`: the push gate plus coverage, architecture, dead-code, duplication, complexity, policy/slop, security, and hosted checks.
-  Policy-sensitive findings use independent anti-golfing triage.
+- `test` / `test-ci`: required complete behavioral acceptance and the configured type,
+  coverage, architecture, dead-code, duplication, complexity, policy, security, and hosted
+  checks at the planned milestone/CI boundary. Policy-sensitive findings use independent
+  anti-golfing triage. Fix actual failures without repeating unaffected evidence.
 
 The following checks are **mandatory** across those gates (all owned by global QC):
 

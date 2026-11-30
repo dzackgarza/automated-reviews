@@ -9,11 +9,11 @@ ai_review_ci_default_branch := "main"
 default:
     @just --list
 
-[doc("Run commit-tier Python QC through the central implementation.")]
+[doc("Check staged-file syntax through the central implementation.")]
 test-commit:
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-commit
 
-[doc("Run the full Python test suite before pushing.")]
+[doc("Check outgoing-file syntax through the central implementation.")]
 test-push:
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-push
 
