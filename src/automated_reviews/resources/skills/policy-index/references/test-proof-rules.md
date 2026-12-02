@@ -27,6 +27,8 @@ The pattern is banned whenever the assertion:
 
 - checks strings instead of structured errors;
 
+- checks the contents of a data structure instead of state, typed values, or typed errors;
+
 - checks source shape instead of product behavior;
 
 - checks helper branches instead of real boundaries;
@@ -102,6 +104,8 @@ These are banned regardless of language:
 - **[LA-TRUTHY]** truthy/non-empty assertion — `POLICY.NO_SMOKE_PROOF`
 
 - **[LA-STRING]** string assertion — `POLICY.NO_EXACT_STRING_PROOF`
+
+- **[LA-STRUCTURE-CONTENTS]** assertion on the contents of a data structure (a private field, the raw storage of a typed value, or a key or position in an unwrapped container) instead of state, a typed value, an error code, or a typed error — `POLICY.NO_STRUCTURE_CONTENT_PROOF`
 
 - **[LA-TYPE]** type-only assertion — `POLICY.NO_SMOKE_PROOF`
 
@@ -199,6 +203,29 @@ def test_error_banner(page):
     assert "failed" in page.text_content("#status")
 ```
 *Policy:* `POLICY.NO_EXACT_STRING_PROOF`.
+
+### **[PY-STRUCTURE-CONTENTS]** Data structure contents
+
+**Ban:**
+```python
+def test_cache_stores_entry():
+    cache = ResultCache(capacity=2)
+    cache.put(key, value)
+    assert cache._entries == {key: (value, 0)}
+
+def test_parse_finds_heading():
+    document = parse_document(source_text)
+    assert vars(document)["_nodes"][0][1] == "heading"
+
+def test_rejected_job_reports_limit():
+    result = submit_job(queue, second_job)
+    assert result["errors"][0]["reason"] == "limit"
+```
+*Why banned:* Each line reads how a value is stored: a private field, the raw storage of a typed value, a key path into an unwrapped container.
+The line proves a layout and a literal, and a refactor that keeps behavior breaks it.
+Assert the state through the public interface (`assert cache.get(key) == value`), a typed value (`assert document.sections[0].kind is SectionKind.HEADING`), or a typed error (`with pytest.raises(QueueFull): submit_job(queue, second_job)`).
+A collection of typed values is not this shape: `assert reps[0] == Lattice([[1, 0], [0, 1]])`.
+*Policy:* `POLICY.NO_STRUCTURE_CONTENT_PROOF`.
 
 ### **[PY-SHAPE]** Shape-only assertions
 
@@ -384,6 +411,26 @@ test("throws missing config", () => {
 ```
 *Policy:* `POLICY.NO_EXACT_STRING_PROOF`.
 
+### **[TS-STRUCTURE-CONTENTS]** Data structure contents
+
+**Ban:**
+```ts
+test("queue keeps the job", () => {
+  const queue = new JobQueue();
+  queue.push(job);
+  expect((queue as any).items[0].payload).toEqual(job.payload);
+});
+
+test("render reports the missing file", async () => {
+  const result = await runRender(missingPath);
+  expect(result[1].errors[0].code).toBe("ENOENT");
+});
+```
+*Why banned:* The first test casts past the type to read private storage.
+The second test follows a key path into an unwrapped container.
+Assert the state through the public interface (`expect(queue.next()).toEqual(job)`) or the typed outcome (`expect(await runRender(missingPath)).toEqual({ kind: "failed", code: ErrorCode.NotFound })`).
+*Policy:* `POLICY.NO_STRUCTURE_CONTENT_PROOF`.
+
 ### **[TS-TYPE-SHAPE]** Type-only / shape-only
 
 **Ban:**
@@ -541,6 +588,26 @@ fn config_panics() {
 }
 ```
 *Policy:* `POLICY.NO_EXACT_STRING_PROOF`.
+
+### **[RS-STRUCTURE-CONTENTS]** Data structure contents
+
+**Ban:**
+```rust
+#[test]
+fn index_stores_document() {
+    let index = build_index(source_fixture()).unwrap();
+    assert_eq!(index.buckets[3].1[0], 17);
+}
+
+#[test]
+fn empty_source_reports_reason() {
+    let report = build_report(empty_fixture()).unwrap();
+    assert_eq!(report.0[2].1, "empty");
+}
+```
+*Why banned:* The tests read private fields and tuple positions, so a change of the layout breaks them while every lookup stays correct.
+Assert the state through the public interface (`assert_eq!(index.lookup(term), vec![DocId(17)])`) or the typed error (`assert!(matches!(build_report(empty_fixture()), Err(ReportError::EmptySource)))`).
+*Policy:* `POLICY.NO_STRUCTURE_CONTENT_PROOF`.
 
 ### **[RS-HELPER-BRANCH]** Helper branch proof
 

@@ -211,6 +211,10 @@ This agent must follow these standards:
 
 - **Independent Oracles**: Strengthen interface-consistency checks with independent oracle assertions.
 
+- **Property-Based Tests**: Use property-based tests as a normal practice.
+  When an invariant or a law holds for every input of a domain, write it as one property, and let Hypothesis, fast-check, or proptest generate the inputs.
+  Follow [Property-based tests](references/property-based-tests.md).
+
 ### 3. Strict Prohibitions (Zero Tolerance)
 
 - **NO MOCKS/SIMULATIONS**: Never use `unittest.mock`, `monkeypatch`, `patch`, stubs, fakes, or simulated environments.
@@ -237,6 +241,10 @@ This agent must follow these standards:
 
 - **NO STRING MATCHING**: Never assert on error message strings.
   Use `pytest.raises(TypeError)` or similar to assert on the **TYPE** of error received.
+
+- **NO DATA-STRUCTURE-CONTENT ASSERTIONS** (`[LA-STRUCTURE-CONTENTS]`): Never assert on the contents of a data structure: a private field, the raw storage of a typed value (`vars(x)`, `x.__dict__`, `(x as any).items`), or a key or position in an unwrapped container (`result["errors"][0]["reason"]`).
+  Assert on the state through the public interface, a typed value, an error code, or the **TYPE** of the error.
+  Policy: `POLICY.NO_STRUCTURE_CONTENT_PROOF`.
 
 - **Expose Silent Errors**: Tests must be designed to catch swallowed or silent errors (e.g., empty catch blocks or hidden exceptions).
 
@@ -972,6 +980,8 @@ Show your reasoning at each step.
 | `assert L.discriminant() is not None` | `assert L.discriminant() == -23` |
 | `assert len(reps) > 0` | `assert reps[0] == Lattice([[1,0],[0,1]])` |
 | `assert str(exc) == "invalid input"` | `pytest.raises(ValueError)` |
+| `assert cache._entries == {"a": (1, 0)}` | `assert cache.get("a") == 1` |
+| `assert result["errors"][0]["reason"] == "limit"` | `pytest.raises(QueueFull)` |
 | `assert group.order() == len(group.list())` | `assert group.order() == 60` |
 | `assert score != -1` / `assert "NaN" not in report` | `assert score == 42` / `assert report == expected_report` |
 | `mock_api.return_value = 42` | [Direct call to actual API/Method] |

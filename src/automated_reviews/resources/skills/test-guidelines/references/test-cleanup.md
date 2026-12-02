@@ -99,7 +99,7 @@ Inputs per candidate:
 | Input | Meaning | Required evidence |
 | --- | --- | --- |
 | CF | The test cannot fail, or it checks too little. A flaky test is CF: its pass excludes no broken implementation. An absence-only behavioral test (`[LA-ABSENCE-PROOF]`) is CF: excluding one historical defect lets every other wrong implementation pass. | The quoted line and the catalog tag or Step 1 source. |
-| B | The test is brittle: it asserts internals and fails on a refactor that keeps behavior. | The quoted line and the internal it reads. |
+| B | The test is brittle: it asserts internals and fails on a refactor that keeps behavior. An assertion on the contents of a data structure (`[LA-STRUCTURE-CONTENTS]`) is B. | The quoted line and the internal it reads. |
 | K | A contract exists: a production caller, a public entry point (CLI, API, file format, route), a written requirement, or an external system depends on the behavior. | `file:line` of the contract. |
 | D | The test repeats a kept test: same behavior, same kind of input, same level. | Both tests, `file:line`. |
 | L | Layer replay: the test proves through a mock, stub, or fake a contract that a kept test proves at a stronger boundary on the same inputs. | Both tests, and the quoted assertion of the keeper. |
@@ -136,6 +136,9 @@ Rules for the table:
   A row 1 rewrite writes an explicit assertion with the value that the contract gives.
 - An absence-only behavioral test (`[LA-ABSENCE-PROOF]`) that exercises an owned contract is `CF and K` (row 1): rewrite it to assert the presence of the expected owned behavior or invariant from an independent source so it fails if incorrect in any way, not only in the historical failure mode that incited it.
   If the test's sole subject is confirming the absence of a behavior that never should have existed and no owned contract is being proved, supply `N` (row 3) to delete it; if real owned behavior lives in that surface, assert that behavior positively at its owner in the same batch.
+- A `[LA-STRUCTURE-CONTENTS]` test whose public entry point gives its outcome only as an unwrapped container has no rewrite inside the batch, because the batch does not edit production code.
+  Leave the test unchanged, and record the missing typed outcome in the owning issue.
+  The product change and the rewritten test land in their own commits after the batch.
 - The six Mode B audit classes map to inputs.
   Owned substantive and boundary/interlock tests supply no input; CF or B from another Step 1 source still applies.
   Redundant tests supply D or L.
@@ -205,6 +208,9 @@ A strict `xfail` does not fit either: a pass turns into a strict XPASS failure, 
 
 A test that fails the same way on every run is not flaky.
 It shows a product defect or a wrong test, and the bug procedure applies.
+
+A property-based test that fails for a generated input on some runs is not flaky.
+Follow [Property-based tests](property-based-tests.md) for the failing input.
 
 The failures of a flaky test are evidence of nondeterminism, in the test or in the product.
 Find where the nondeterminism lives before you classify it:

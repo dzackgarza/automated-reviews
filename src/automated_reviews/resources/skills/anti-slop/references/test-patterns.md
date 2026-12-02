@@ -18,6 +18,8 @@ That file is the central catalog for developer-controlled assertions, regex meta
 
 - **[ TAUTOLOGICAL ]** Tautological Testing
 
+- **[ STRUCTURE-CONTENTS ]** Data Structure Content Assertions
+
 - **[ MOCK-FIRST ]** Mock-First Evasion
 
 - **[ MASK-FAILURE ]** Masking Over Failure
@@ -107,6 +109,41 @@ def test_group_order():
     G = SymmetricGroup(5)
     # Proves the actual mathematical invariant
     assert G.order() == 120
+```
+
+## **[ STRUCTURE-CONTENTS ]** Data Structure Content Assertions
+
+Tests that assert on how a value is stored: a private field, the raw storage of a typed value, or a key or position in an unwrapped container (`[LA-STRUCTURE-CONTENTS]`, `POLICY.NO_STRUCTURE_CONTENT_PROOF`).
+These tests prove a layout and a literal, and they fail on a refactor that keeps behavior.
+
+**Bad:**
+
+```python
+def test_cache_stores_entry():
+    cache = ResultCache(capacity=2)
+    cache.put("a", 1)
+    # Slop: freezes the private layout of the cache
+    assert cache._entries == {"a": (1, 0)}
+
+def test_rejected_job_reports_limit():
+    result = submit_job(queue, second_job)
+    # Slop: follows a key path into a raw dict to compare a string
+    assert result["errors"][0]["reason"] == "limit"
+```
+
+**Better:**
+
+```python
+def test_cache_returns_stored_value():
+    cache = ResultCache(capacity=2)
+    cache.put("a", 1)
+    # Proves the state through the public interface
+    assert cache.get("a") == 1
+
+def test_full_queue_rejects_job():
+    # Proves the typed error
+    with pytest.raises(QueueFull):
+        submit_job(queue, second_job)
 ```
 
 ## **[ MOCK-FIRST ]** Mock-First Evasion

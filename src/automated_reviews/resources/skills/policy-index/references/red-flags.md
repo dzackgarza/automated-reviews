@@ -609,6 +609,8 @@ These assertions are banned in ordinary project tests because they do not meanin
 
 - **[LA-STRING]** exact string assertions;
 
+- **[LA-STRUCTURE-CONTENTS]** assertions on the contents of a data structure (a private field, the raw storage of a typed value, or a key or position in an unwrapped container) instead of state, typed values, or typed errors;
+
 - **[LA-SOURCE-TEXT]** source-text / AST / implementation-shape assertions;
 
 - **[LA-BANNED-CONSTRUCT-ABSENCE]** assertions for absence of banned constructs;

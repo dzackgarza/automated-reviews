@@ -242,6 +242,22 @@ Detection handles: `EXACT-STRING`, `TEST-EXACT-STRING`, `STRINGLY-ERRORS`, `LA-S
 
 Related remediation: `REMEDIATE.REAL_PROOF_LOOP`
 
+#### `POLICY.NO_STRUCTURE_CONTENT_PROOF` — No assertions on data structure contents unless declared external format
+
+Category: Proof and Test Integrity
+
+Rule: Tests assert state through the public interface, typed values, error codes, or typed errors.
+An assertion on the contents of a data structure (a private field, the raw storage of a typed value, or a key or position in an unwrapped container) proves how a value is stored, not what the product does.
+An unwrapped container is a dict, list, or tuple whose keys and positions carry the fields of a result, a state, or an error.
+A product that gives an outcome only as an unwrapped container violates `POLICY.NO_TYPE_ESCAPE`: the test asserts the typed outcome (a returned typed value or a raised typed error), and the product changes under `REMEDIATE.STRUCTURED_TYPES`.
+Only a declared external format (an output schema, a file format) is compared as a structure, as a whole value with the expected value.
+
+Invalid local fixes: Renaming the private field that the test reads; moving the key path into a test helper; replacing one key path with another; comparing the whole unwrapped container.
+
+Detection handles: `LA-STRUCTURE-CONTENTS`, `PY-STRUCTURE-CONTENTS`, `TS-STRUCTURE-CONTENTS`, `RS-STRUCTURE-CONTENTS`
+
+Related remediation: `REMEDIATE.REAL_PROOF_LOOP`
+
 ### Type and Interface Integrity
 
 #### `POLICY.NO_BOOLEAN_MODE` — No boolean mode flags in owned APIs
