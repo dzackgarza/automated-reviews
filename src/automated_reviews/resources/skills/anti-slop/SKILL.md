@@ -372,7 +372,7 @@ If you cannot identify the live goal and proof loop, you are not ready to analyz
 
 For code, tests, QC, and documentation, **always** load:
 
-- [[reviewing-llm-code/SKILL|reviewing-llm-code]] and its `references/pattern-catalog.md` for LLM-specific review patterns.
+- [[reviewing-llm-code/SKILL|reviewing-llm-code]] and its `../reviewing-llm-code/references/pattern-catalog.md` for LLM-specific review patterns.
 
 - `policy-index/references/red-flags.md` for validation-evasion red flags and `policy-index/references/runtime-control-flow.md` for runtime control-flow rules.
 
@@ -661,7 +661,7 @@ Secondary references (use when the central catalog does not cover the specific d
 
 - `references/ux-antipatterns.md` — Frontend UX anti-pattern detection
 
-- `references/design-patterns.md` — Visual and UX design slop patterns
+- [[design/SKILL|design]] — Visual design and rendered-artifact verification
 
 - `references/text-patterns.md` — Natural language slop patterns (text-only reviews)
 
@@ -674,7 +674,7 @@ Secondary references (use when the central catalog does not cover the specific d
 
 - **`../policy-index/references/error-handling-as-control-flow.md`** — Canonical policy rationale for why exception-driven ordinary branching and guess-check-retry replace explicit domain modeling with runtime collision.
 
-- **`../reality-grounded-debugging/SKILL.md`** — Load alongside when reviewing debugging attempts, probe logs, or diagnostic commands.
+- **`../systematic-debugging/reality-grounded-debugging.md`** — Load alongside when reviewing debugging attempts, probe logs, or diagnostic commands.
   Detects prior-shaped probes, debug-surface debt, and missing command-output discipline.
   Provides the behavioral fix (surface upgrade) for patterns in this catalog.
 

@@ -110,7 +110,7 @@ Before producing review findings, load these skills in this order:
   This skill teaches you what slop looks like.
   You cannot recognize generated-code residue without it.
   All code you review is agent-produced and almost always contains slop.
-  Read its `references/code-patterns.md` and `references/test-patterns.md`.
+  Read its `../anti-slop/references/code-patterns.md` and `../anti-slop/references/test-patterns.md`.
 
 - **`references/pattern-catalog.md`** — Read second.
   The canonical catalog of concrete LLM code, test, QC, and documentation failure patterns.
