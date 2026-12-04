@@ -372,7 +372,7 @@ If you cannot identify the live goal and proof loop, you are not ready to analyz
 
 For code, tests, QC, and documentation, **always** load:
 
-- [[reviewing-llm-code/SKILL|reviewing-llm-code]] and its `references/pattern-catalog.md` for LLM-specific review patterns.
+- [[reviewing-llm-code/SKILL|reviewing-llm-code]] and its `../reviewing-llm-code/references/pattern-catalog.md` for LLM-specific review patterns.
 
 - `policy-index/references/red-flags.md` for validation-evasion red flags and `policy-index/references/runtime-control-flow.md` for runtime control-flow rules.
 
@@ -555,12 +555,12 @@ If you catch yourself doing any of these, you have slipped from analysis into ja
 - **Myopic patching** (stacked conditionals around prior mistakes, parallel helpers).
   Classify as `POLICY.NO_MYOPIC_PATCHING`.
 
-- **Prior-shaped probes** (commands encoding the expected answer and suppressing contrary evidence — guessed flags with `2>/dev/null`, greps whose failure is treated as absence, `jq` paths run before response-shape inspection, endpoint guesses treated as API facts) See [[reality-grounded-debugging/SKILL|reality-grounded-debugging]] for the behavioral fix.
+- **Prior-shaped probes** (commands encoding the expected answer and suppressing contrary evidence — guessed flags with `2>/dev/null`, greps whose failure is treated as absence, `jq` paths run before response-shape inspection, endpoint guesses treated as API facts) See [[systematic-debugging/reality-grounded-debugging|reality-grounded-debugging]] for the behavioral fix.
 
 - **Exception-driven ordinary control flow** (catch order selects expected behavior, operations are attempted until one survives, or retries begin before classifying a typed transient failure and proving idempotency).
   Classify as `POLICY.NO_EXCEPTION_CONTROL_FLOW`; use `policy-index/references/error-handling-as-control-flow.md` for the architectural and readability burden.
 
-- **Debug-surface debt** (failures addressed by mutating global code, adding one-off scripts, or repeatedly running opaque whole-system commands instead of creating isolated reproducers, structured logs, artifact dumps, schema inspections, or canonical diagnostic recipes) See [[reality-grounded-debugging/SKILL|reality-grounded-debugging]] for the surface-upgrade requirements.
+- **Debug-surface debt** (failures addressed by mutating global code, adding one-off scripts, or repeatedly running opaque whole-system commands instead of creating isolated reproducers, structured logs, artifact dumps, schema inspections, or canonical diagnostic recipes) See [[systematic-debugging/reality-grounded-debugging|reality-grounded-debugging]] for the surface-upgrade requirements.
 
 - **Bespoke reinvention** (custom `AcademicCard` when `card.tsx` exists)
 
@@ -661,7 +661,7 @@ Secondary references (use when the central catalog does not cover the specific d
 
 - `references/ux-antipatterns.md` — Frontend UX anti-pattern detection
 
-- `references/design-patterns.md` — Visual and UX design slop patterns
+- [[design/SKILL|design]] — Visual design and rendered-artifact verification
 
 - `references/text-patterns.md` — Natural language slop patterns (text-only reviews)
 
@@ -674,11 +674,11 @@ Secondary references (use when the central catalog does not cover the specific d
 
 - **`../policy-index/references/error-handling-as-control-flow.md`** — Canonical policy rationale for why exception-driven ordinary branching and guess-check-retry replace explicit domain modeling with runtime collision.
 
-- **`../reality-grounded-debugging/SKILL.md`** — Load alongside when reviewing debugging attempts, probe logs, or diagnostic commands.
+- **[[systematic-debugging/reality-grounded-debugging|Reality-Grounded Debugging]]** — Load alongside when reviewing debugging attempts, probe logs, or diagnostic commands.
   Detects prior-shaped probes, debug-surface debt, and missing command-output discipline.
   Provides the behavioral fix (surface upgrade) for patterns in this catalog.
 
-- **`../llm-failure-modes/documentation-failures.md`** and **`../llm-failure-modes/references/agent-distortion-index.md`** — Load when reviewing agent-generated documents or project structure.
+- **[[llm-failure-modes/documentation-failures|Documentation failures]]** and **[[llm-failure-modes/references/agent-distortion-index|Agent distortion index]]** — Load when reviewing agent-generated documents or project structure.
   The first is the concrete documentation-failure catalog; the second is the R/T/L/O/C/V distortion shorthand (including the reviewer-infection codes to watch for in your own analysis).
 
 ## Review Boundary
