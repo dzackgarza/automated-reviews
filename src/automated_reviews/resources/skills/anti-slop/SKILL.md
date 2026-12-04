@@ -674,11 +674,11 @@ Secondary references (use when the central catalog does not cover the specific d
 
 - **`../policy-index/references/error-handling-as-control-flow.md`** — Canonical policy rationale for why exception-driven ordinary branching and guess-check-retry replace explicit domain modeling with runtime collision.
 
-- **`../systematic-debugging/reality-grounded-debugging.md`** — Load alongside when reviewing debugging attempts, probe logs, or diagnostic commands.
+- **[[systematic-debugging/reality-grounded-debugging|Reality-Grounded Debugging]]** — Load alongside when reviewing debugging attempts, probe logs, or diagnostic commands.
   Detects prior-shaped probes, debug-surface debt, and missing command-output discipline.
   Provides the behavioral fix (surface upgrade) for patterns in this catalog.
 
-- **`../llm-failure-modes/documentation-failures.md`** and **`../llm-failure-modes/references/agent-distortion-index.md`** — Load when reviewing agent-generated documents or project structure.
+- **[[llm-failure-modes/documentation-failures|Documentation failures]]** and **[[llm-failure-modes/references/agent-distortion-index|Agent distortion index]]** — Load when reviewing agent-generated documents or project structure.
   The first is the concrete documentation-failure catalog; the second is the R/T/L/O/C/V distortion shorthand (including the reviewer-infection codes to watch for in your own analysis).
 
 ## Review Boundary

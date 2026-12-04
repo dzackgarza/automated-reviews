@@ -3,7 +3,7 @@ name: test-guidelines
 description: "Use whenever you read, write, or edit a test file."
 ---
 
-For PR-scoped test or QC work, follow the [Git and GitHub work](../git-guidelines/SKILL.md) for the PR lifecycle and returned review/check feedback.
+For PR-scoped test or QC work, follow [[git-guidelines/SKILL|Git and GitHub work]] for the PR lifecycle and returned review/check feedback.
 This skill remains the source of truth for test and proof quality.
 
 # HIGH-QUALITY TESTING STANDARDS (GUIDELINES)
