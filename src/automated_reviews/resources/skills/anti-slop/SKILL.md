@@ -555,12 +555,12 @@ If you catch yourself doing any of these, you have slipped from analysis into ja
 - **Myopic patching** (stacked conditionals around prior mistakes, parallel helpers).
   Classify as `POLICY.NO_MYOPIC_PATCHING`.
 
-- **Prior-shaped probes** (commands encoding the expected answer and suppressing contrary evidence — guessed flags with `2>/dev/null`, greps whose failure is treated as absence, `jq` paths run before response-shape inspection, endpoint guesses treated as API facts) See [[reality-grounded-debugging/SKILL|reality-grounded-debugging]] for the behavioral fix.
+- **Prior-shaped probes** (commands encoding the expected answer and suppressing contrary evidence — guessed flags with `2>/dev/null`, greps whose failure is treated as absence, `jq` paths run before response-shape inspection, endpoint guesses treated as API facts) See [[systematic-debugging/reality-grounded-debugging|reality-grounded-debugging]] for the behavioral fix.
 
 - **Exception-driven ordinary control flow** (catch order selects expected behavior, operations are attempted until one survives, or retries begin before classifying a typed transient failure and proving idempotency).
   Classify as `POLICY.NO_EXCEPTION_CONTROL_FLOW`; use `policy-index/references/error-handling-as-control-flow.md` for the architectural and readability burden.
 
-- **Debug-surface debt** (failures addressed by mutating global code, adding one-off scripts, or repeatedly running opaque whole-system commands instead of creating isolated reproducers, structured logs, artifact dumps, schema inspections, or canonical diagnostic recipes) See [[reality-grounded-debugging/SKILL|reality-grounded-debugging]] for the surface-upgrade requirements.
+- **Debug-surface debt** (failures addressed by mutating global code, adding one-off scripts, or repeatedly running opaque whole-system commands instead of creating isolated reproducers, structured logs, artifact dumps, schema inspections, or canonical diagnostic recipes) See [[systematic-debugging/reality-grounded-debugging|reality-grounded-debugging]] for the surface-upgrade requirements.
 
 - **Bespoke reinvention** (custom `AcademicCard` when `card.tsx` exists)
 

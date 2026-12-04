@@ -144,7 +144,7 @@ Also load as applicable:
 
 - [[test-guidelines/SKILL|test-guidelines]] when the review includes tests, QC, smoke checks, CI, or proof surfaces.
 
-- [[thermo-nuclear-code-quality-review/SKILL|thermo-nuclear-code-quality-review]] when the review includes maintainability, architecture, abstractions, giant files, or code that feels obviously badly shaped.
+- [[anti-slop/SKILL|anti-slop]] when the review includes maintainability, architecture, abstractions, giant files, or code that feels obviously badly shaped.
 
 - **Jules Review Delegation** (if the user asks to use Jules for review): Load:
 
