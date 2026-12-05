@@ -3,7 +3,7 @@ name: test-guidelines
 description: "Use whenever you read, write, or edit a test file."
 ---
 
-For PR-scoped test or QC work, follow the [Git integration workflow](../git-integration-workflow/SKILL.md) for the PR lifecycle and returned review/check feedback.
+For PR-scoped test or QC work, follow [[git-guidelines/SKILL|Git and GitHub work]] for the PR lifecycle and returned review/check feedback.
 This skill remains the source of truth for test and proof quality.
 
 # HIGH-QUALITY TESTING STANDARDS (GUIDELINES)
@@ -179,9 +179,9 @@ You are a **Verification Architect & Auditor**. You engineer tests that act as p
 
 This agent must follow these standards:
 
-- **agent-orchestration** — Standard for multi-agent coordination.
+- Follow the global operating instructions for multi-agent coordination.
 
-- [[code-patterns/legacy/clean-code/clean-code|clean-code]] — Standard for test readability and maintenance.
+- [[code-patterns/references/clean-code-overview|clean code]] — Standard for test readability and maintenance.
 
 * * *
 
@@ -1050,10 +1050,8 @@ For example, an exception allowing a fallback provider is only allowed if the pr
 
 - [[reviewing-llm-code/SKILL|reviewing-llm-code]] → Load alongside when reviewing tests or test-related documentation produced by an LLM. Provides the canonical pattern catalog for LLM-generated test artifacts: developer-controlled assertions, fallback laundering, no-op behavior, and recipe bypasses.
 
-- [[reality-grounded-debugging/SKILL|reality-grounded-debugging]] → Load alongside when a test failure must be reproduced as a faithful red test (the "RED" in RED-GREEN-REFACTOR). Provides command-output discipline, surface-classification matrix, and the rule that a red test must encode the observed failure — not a scenario guessed from priors.
+- [[systematic-debugging/reality-grounded-debugging|reality-grounded-debugging]] → Load alongside when a test failure must be reproduced as a faithful red test (the "RED" in RED-GREEN-REFACTOR). Provides command-output discipline, surface-classification matrix, and the rule that a red test must encode the observed failure — not a scenario guessed from priors.
   Ensures the failing boundary is visible before writing or mutating application code.
 
-- [[anti-slop/SKILL|anti-slop]] → Load alongside when tests show generated-code residue: tautological assertions, mock-first evasion, content-free verification, or test-cheat escalation.
+- [[anti-slop/SKILL|anti-slop]] → Load alongside when tests show generated-code residue: tautological assertions, mock-first evasion, content-free verification, or test-cheat escalation. Also load it for maintainability problems: giant test files, spaghetti condition growth, duplicated setup logic, or abstraction inflation in test utilities.
   Provides the Dependency Inversion Rule and structural analysis frame for evaluating whether tests prove real behavior or merely hack the proof loop.
-
-- [[thermo-nuclear-code-quality-review/SKILL|thermo-nuclear-code-quality-review]] → Load alongside when test code itself has maintainability problems: giant test files, spaghetti condition growth, duplicated setup logic, or abstraction inflation in test utilities.

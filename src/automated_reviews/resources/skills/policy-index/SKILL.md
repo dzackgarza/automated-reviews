@@ -122,6 +122,6 @@ A policy exception requires all of:
 | Who owns QC invocation/config/tooling? | `POLICY.GLOBAL_QC_AUTHORITY`; operational QC invocation remains in the global [[quality-control/SKILL]] skill. |
 | How do I triage PR feedback? | [[pr-feedback-triage/SKILL]]. |
 | A reviewer asserts an external library's convention/namespace/API ("the standard is X")? | `POLICY.NO_UNVERIFIED_CONVENTION_CLAIMS` in `references/policies.md` — verify once against the pinned checkout; stale ⇒ reject wholesale with file:line evidence. |
-| How do I debug without prior-shaped probing? | [[reality-grounded-debugging/SKILL]] plus [[systematic-debugging/SKILL]]. |
+| How do I debug without prior-shaped probing? | [[systematic-debugging/reality-grounded-debugging]] plus [[systematic-debugging/SKILL]]. |
 | How do I handle external tool/library/compiler uncertainty? | [[known-solution-first/SKILL]]. |
 | How do I provision tools? | [[tool-provisioning-and-environment-hygiene/SKILL]]. |

@@ -110,7 +110,7 @@ Before producing review findings, load these skills in this order:
   This skill teaches you what slop looks like.
   You cannot recognize generated-code residue without it.
   All code you review is agent-produced and almost always contains slop.
-  Read its `references/code-patterns.md` and `references/test-patterns.md`.
+  Read its `../anti-slop/references/code-patterns.md` and `../anti-slop/references/test-patterns.md`.
 
 - **`references/pattern-catalog.md`** — Read second.
   The canonical catalog of concrete LLM code, test, QC, and documentation failure patterns.
@@ -144,7 +144,7 @@ Also load as applicable:
 
 - [[test-guidelines/SKILL|test-guidelines]] when the review includes tests, QC, smoke checks, CI, or proof surfaces.
 
-- [[thermo-nuclear-code-quality-review/SKILL|thermo-nuclear-code-quality-review]] when the review includes maintainability, architecture, abstractions, giant files, or code that feels obviously badly shaped.
+- [[anti-slop/SKILL|anti-slop]] when the review includes maintainability, architecture, abstractions, giant files, or code that feels obviously badly shaped.
 
 - **Jules Review Delegation** (if the user asks to use Jules for review): Load:
 
