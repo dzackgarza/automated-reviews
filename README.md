@@ -1,5 +1,7 @@
 # automated-reviews
 
+[Architecture map](ARCHITECTURE.md) — implemented subsystems, source references, diagrams and machine-readable model.
+
 `automated-reviews` holds the canonical skills that agents load to review code, tests, and documentation.
 It also holds the bridge-burning policy index and a Python parser for it.
 

@@ -1,0 +1,238 @@
+// Generated documentation of the inspected source revision; edit this standard LikeC4 model as source.
+specification {
+  element repository
+  element application
+  element library
+  element subsystem
+  element datastore
+  element externalProcess
+  element externalService
+  element actor
+  tag owned
+  tag upstream
+  tag external
+  tag generated
+  tag build
+  tag test
+  tag legacy
+  relationship calls
+  relationship delegates
+  relationship reads
+  relationship writes
+  relationship spawns
+  relationship configures
+}
+
+model {
+  project = repository "Automated review resources and policy API" {
+    #owned
+    description "Owns packaged skill resources, policy parsing and support scripts."
+    metadata {
+      sourceRevision "97d2a41b4c87d18902ee0a3422e2b1d00fd067a1"
+      inspectedDate "2026-12-11"
+      sourcePaths ["pyproject.toml", "src/automated_reviews/policy_index.py"]
+    }
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/pyproject.toml "Source: pyproject.toml"
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/policy_index.py "Source: src/automated_reviews/policy_index.py"
+    resolver = library "Policy parser and route resolver" {
+      #owned
+      description "Parses POLICY heading blocks and REMEDIATE table rows into frozen Pydantic records. Requires policy fields and one remediation code, validates referenced remediation existence, and exposes load_policy_index/canonical_route with machine-readable errors. Runtime loading fixes the two packaged source paths."
+      technology "Python / Pydantic / regex"
+      metadata {
+        entrypoints ["load_policy_index", "canonical_route", "skills_root", "skills_path"]
+        sourcePaths ["src/automated_reviews/policy_index.py"]
+      }
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/policy_index.py "Source: src/automated_reviews/policy_index.py"
+    }
+    catalogs = datastore "Canonical policy and remediation catalogs" {
+      #owned
+      description "Policy records own the rule, category, detection handles and canonical remediation edge. Style-guide tables own remediation constructions; the resolver reads both authored Markdown files at runtime. These are executable-data inputs, not generated scan findings."
+      technology "Structured Markdown"
+      metadata {
+        sourcePaths ["src/automated_reviews/resources/skills/policy-index/references/policies.md", "src/automated_reviews/resources/skills/style-guide/references/style-guide-index.md", "src/automated_reviews/policy_index.py"]
+      }
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/policy-index/references/policies.md "Source: src/automated_reviews/resources/skills/policy-index/references/policies.md"
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/style-guide/references/style-guide-index.md "Source: src/automated_reviews/resources/skills/style-guide/references/style-guide-index.md"
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/policy_index.py#L192-L219 "Source: src/automated_reviews/policy_index.py#L192-L219"
+    }
+    skills = library "Packaged agent instruction library" {
+      #owned
+      description "Contains the six canonical skill families and their linked reference/card resources. They are consumed as instructions by an external agent; this package does not execute the prose as a workflow engine."
+      technology "Authored Markdown resources"
+      metadata {
+        sourcePaths ["src/automated_reviews/resources/skills/policy-index/SKILL.md", "src/automated_reviews/resources/skills/style-guide/SKILL.md"]
+      }
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/policy-index/SKILL.md "Source: src/automated_reviews/resources/skills/policy-index/SKILL.md"
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/style-guide/SKILL.md "Source: src/automated_reviews/resources/skills/style-guide/SKILL.md"
+      review = subsystem "Review and structural-debt guidance" {
+        #owned
+        description "reviewing-llm-code, anti-slop and bespoke-software-policy provide review procedures, pattern catalogs, source-policy routing and prose/code review boundaries. These texts reference other skills by links; external referenced skills are not bundled Python dependencies."
+        technology "Markdown instructions"
+        metadata {
+          sourcePaths ["src/automated_reviews/resources/skills/reviewing-llm-code/SKILL.md", "src/automated_reviews/resources/skills/anti-slop/SKILL.md", "src/automated_reviews/resources/skills/bespoke-software-policy/SKILL.md"]
+        }
+        link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/reviewing-llm-code/SKILL.md "Source: src/automated_reviews/resources/skills/reviewing-llm-code/SKILL.md"
+        link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/anti-slop/SKILL.md "Source: src/automated_reviews/resources/skills/anti-slop/SKILL.md"
+        link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/bespoke-software-policy/SKILL.md "Source: src/automated_reviews/resources/skills/bespoke-software-policy/SKILL.md"
+      }
+      constructions = subsystem "Language and construction guidance" {
+        #owned
+        description "style-guide routes to Python, TypeScript/Bun, Bash and Sage guidance and construction cards. The policy-index skill supplies policy identity and remediation routing references, which the parser interprets separately."
+        technology "Markdown instructions"
+        metadata {
+          sourcePaths ["src/automated_reviews/resources/skills/style-guide/SKILL.md", "src/automated_reviews/resources/skills/policy-index/SKILL.md"]
+        }
+        link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/style-guide/SKILL.md "Source: src/automated_reviews/resources/skills/style-guide/SKILL.md"
+        link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/policy-index/SKILL.md "Source: src/automated_reviews/resources/skills/policy-index/SKILL.md"
+      }
+      testing = subsystem "Test-quality guidance and references" {
+        #owned
+        description "test-guidelines defines test/proof guidance and links cleanup, property-based testing and browser-testing material. Its prose resources are distinct from the executable helper scripts."
+        technology "Markdown instructions"
+        metadata {
+          sourcePaths ["src/automated_reviews/resources/skills/test-guidelines/SKILL.md"]
+        }
+        link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/test-guidelines/SKILL.md "Source: src/automated_reviews/resources/skills/test-guidelines/SKILL.md"
+      }
+    }
+    browser_helpers = subsystem "Server lifecycle and Playwright examples" {
+      #owned
+      description "with_server.py starts configured shell server commands, polls each TCP port, runs a selected command, then terminates/kills child server processes in finally. Example scripts use Playwright for DOM discovery/screenshots, console capture and file-URL HTML automation. These run only when explicitly invoked."
+      technology "Python subprocess/socket / Playwright"
+      metadata {
+        sourcePaths ["src/automated_reviews/resources/skills/test-guidelines/scripts/with_server.py", "src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/element_discovery.py", "src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/console_logging.py", "src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/static_html_automation.py"]
+      }
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/test-guidelines/scripts/with_server.py "Source: src/automated_reviews/resources/skills/test-guidelines/scripts/with_server.py"
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/element_discovery.py "Source: src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/element_discovery.py"
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/console_logging.py "Source: src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/console_logging.py"
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/static_html_automation.py "Source: src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/static_html_automation.py"
+    }
+    install = subsystem "Skill linking and package build" {
+      #owned
+      #build
+      description "uv_build packages automated_reviews and its resources. Top-level skills entries are symlinks to canonical resource directories. install-skills requires AI_SKILLS_DIR and creates/replaces symlinks while rejecting existing non-symlink destinations; QC recipes and scheduled ambient workflow delegate to ai-review-ci."
+      technology "uv_build / Just / GitHub Actions"
+      metadata {
+        sourcePaths ["pyproject.toml", "justfile", ".github/workflows/ambient.yml"]
+      }
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/pyproject.toml "Source: pyproject.toml"
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/justfile "Source: justfile"
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/.github/workflows/ambient.yml "Source: .github/workflows/ambient.yml"
+    }
+    tests = subsystem "Policy contract tests" {
+      #owned
+      #test
+      description "Tests exercise canonical catalog loading and policy/remediation route validation, including malformed and missing metadata cases."
+      technology "pytest"
+      metadata {
+        sourcePaths ["tests/test_policy_index.py"]
+      }
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/tests/test_policy_index.py "Source: tests/test_policy_index.py"
+    }
+    workflow = subsystem "Installed development scaffolding" {
+      #upstream
+      #build
+      description "Spec Kit scripts/templates/integration metadata support development of these packaged resources."
+      technology "Spec Kit"
+      metadata {
+        sourcePaths [".specify/scripts/bash/common.sh", ".specify/integration.json"]
+      }
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/.specify/scripts/bash/common.sh "Source: .specify/scripts/bash/common.sh"
+      link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/.specify/integration.json "Source: .specify/integration.json"
+    }
+  }
+  agents = externalProcess "External agents and detector clients" {
+    #external
+    description "Consumers load the skill text or import the Python policy resolver. This package does not implement model inference, issue review dispatch or detector execution."
+    technology "Instructions / Python import"
+  }
+  playwright = externalProcess "Playwright and Chromium" {
+    #external
+    description "External browser automation dependency used only by the optional webapp-testing examples."
+    technology "Playwright API"
+  }
+  commands = externalProcess "Configured server and test commands" {
+    #external
+    description "External processes selected by with_server.py arguments; the helper owns readiness and cleanup orchestration."
+    technology "Subprocess"
+  }
+  qc = externalService "ai-review-ci" {
+    #external
+    description "External quality implementation invoked by Just and the reusable ambient workflow."
+    technology "CLI / GitHub Actions"
+  }
+
+  project.resolver .reads project.catalogs "Loads and validates canonical routes" {
+    technology "importlib.resources / Markdown parser"
+    metadata {
+      evidence ["load_policy_index fixes policies.md and style-guide-index.md paths; load_policy_index_from_paths validates references."]
+    }
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/policy_index.py#L192-L219 "Evidence: src/automated_reviews/policy_index.py#L192-L219"
+  }
+
+  project.install .configures project.skills "Publishes the canonical skill directories as links" {
+    technology "Filesystem symlinks"
+    metadata {
+      evidence ["install-skills iterates top-level skills/* and ln -snf to AI_SKILLS_DIR after checking destination type."]
+    }
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/justfile "Evidence: justfile"
+  }
+
+  project.skills .configures agents "Supplies agent instruction resources" {
+    technology "Markdown resources"
+    metadata {
+      evidence ["The resource SKILL.md frontmatter names the consumable skills; skills_root/skills_path expose the canonical package tree."]
+    }
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/policy_index.py#L95-L102 "Evidence: src/automated_reviews/policy_index.py#L95-L102"
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/reviewing-llm-code/SKILL.md "Evidence: src/automated_reviews/resources/skills/reviewing-llm-code/SKILL.md"
+  }
+
+  project.browser_helpers .delegates playwright "Calls browser automation APIs" {
+    technology "Playwright Python API"
+    metadata {
+      evidence ["Examples import sync_playwright, launch Chromium, navigate and collect DOM/console/screenshots."]
+    }
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/element_discovery.py "Evidence: src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/element_discovery.py"
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/console_logging.py "Evidence: src/automated_reviews/resources/skills/test-guidelines/references/webapp-testing/console_logging.py"
+  }
+
+  project.browser_helpers .spawns commands "Starts servers and runs the supplied test command" {
+    technology "subprocess / TCP"
+    metadata {
+      evidence ["with_server.main invokes Popen(shell=True), polls localhost ports and runs args.command; finally cleans up."]
+    }
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/src/automated_reviews/resources/skills/test-guidelines/scripts/with_server.py "Evidence: src/automated_reviews/resources/skills/test-guidelines/scripts/with_server.py"
+  }
+
+  project.install .delegates qc "Delegates local and scheduled quality checks" {
+    technology "CLI / reusable workflow"
+    metadata {
+      evidence ["Just calls ai-review-ci local-check/shared python.just; ambient workflow uses _qc.yml."]
+    }
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/justfile "Evidence: justfile"
+    link https://github.com/dzackgarza/automated-reviews/blob/97d2a41b4c87d18902ee0a3422e2b1d00fd067a1/.github/workflows/ambient.yml "Evidence: .github/workflows/ambient.yml"
+  }
+}
+
+views {
+  view index {
+    title "Repository and external boundaries"
+    include project, agents, playwright, commands, qc
+    autoLayout TopBottom
+  }
+  view subsystems {
+    title "Implemented subsystem responsibilities"
+    include project.resolver, project.catalogs, project.skills, project.browser_helpers, project.install, project.tests, project.workflow
+    autoLayout TopBottom
+  }
+  view policy_resources {
+    title "Canonical resources and deterministic routing"
+    include project.resolver, project.catalogs, project.skills.review, project.skills.constructions, project.skills.testing, agents
+    autoLayout TopBottom
+  }
+  view browser_examples {
+    title "Optional browser-testing helper boundaries"
+    include project.browser_helpers, playwright, commands
+    autoLayout TopBottom
+  }
+}

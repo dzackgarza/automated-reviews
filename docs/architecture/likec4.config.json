@@ -1,0 +1,6 @@
+{
+  "$schema": "https://likec4.dev/schemas/config.json",
+  "name": "automated-reviews",
+  "title": "automated-reviews architecture",
+  "description": "Source architecture at 97d2a41b4c87d18902ee0a3422e2b1d00fd067a1"
+}
