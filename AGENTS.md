@@ -12,3 +12,5 @@ The top-level `skills/` directory holds symlinks to them for `just install-skill
 Other repositories link to the policy documents by their path on `main`, so a move or rename breaks those links.
 
 Use the top-level `justfile` as the project interface.
+
+The [constitution](.specify/memory/constitution.md) states this repository's principles with their sources; the development feedback loop is specified in [specs/000-feedback-loop/spec.md](specs/000-feedback-loop/spec.md).
