@@ -193,7 +193,7 @@ Related remediation: `REMEDIATE.REAL_PROOF_LOOP`
 
 Category: Proof and Test Integrity
 
-Rule: Mocks, fakes, stubs, spies, monkeypatching, synthetic providers, and mocked IPC do not prove owned behavior when real boundaries are available.
+Rule: Mocks, fakes, stubs, spies, monkeypatching, synthetic providers, and mocked IPC do not prove owned behavior when real boundaries are available. A local server that implements an external API from that API's published definition (its OpenAPI description or GraphQL schema), executes real requests against it, and serves fixed data validated against that definition is a real boundary with fixed data, not a mock; the code under test talks to it through its unmodified client.
 
 Invalid local fixes: Asserting a mock was called; swapping one mock framework for another; labeling a mocked test as non-proof while leaving it in QC.
 

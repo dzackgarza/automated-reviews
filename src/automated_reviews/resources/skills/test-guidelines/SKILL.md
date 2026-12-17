@@ -222,6 +222,12 @@ This agent must follow these standards:
   No exceptions.
   A mock-based test proves only that you wrote code that calls the mock — it says nothing about whether the real system works.
   Every hour spent on mock infrastructure is net-negative: the tests pass, the system is unproven, and the mocks must now be maintained.
+  A spec-conformant API server is not a mock.
+  When a test needs an external API whose live data the test does not own (another repository's issues, a third-party account), serve that API locally from its published definition (OpenAPI description or GraphQL schema) with a standard tool and a thin adapter.
+  The server executes the real requests that the unmodified client sends, and serves fixed data that is checked against the published definition before the test starts.
+  Requests outside the served definition fail loudly.
+  Do not reverse-engineer recorded responses, hand-write response bodies, or replace the client: those are stubs.
+  Do not create live test data in a production account whose records other software acts on.
 
 - **NO MASKING**: Never use `pytest.mark.skip` or `pytest.mark.skipif`; never use `pytest.mark.xfail` EXCEPT as an open-issue red proof gate: `@pytest.mark.xfail(reason="... #<issue> ...", strict=True)` where the cited issue is OPEN. Strictness is mandatory — the suite must go red when the gap closes, forcing the marker's removal in the fixing commit.
   Suite status otherwise reflects 100% actual runtime reality.

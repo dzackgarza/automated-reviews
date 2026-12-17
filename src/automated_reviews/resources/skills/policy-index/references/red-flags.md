@@ -133,7 +133,7 @@ This section belongs in [test-guidelines](../../test-guidelines/SKILL.md) and th
 
 | Pattern | Red flag |
 | :--- | :--- |
-| **[MOCK-STUB] Mock/fake/stub/simulation** | Directly prohibited unless it is outside proof/QC and not test-shaped. |
+| **[MOCK-STUB] Mock/fake/stub/simulation** | Directly prohibited unless it is outside proof/QC and not test-shaped. A local server built from the API's published definition with fixed, definition-validated data is not this pattern (see `POLICY.NO_MOCK_PROOF`). |
 | **[TEST-GATING] `skip`, `xfail`, conditional test gating** | Masks runtime reality. (Sole exception: strict `xfail` citing an OPEN issue — the red-proof-gate grant in policies.md `POLICY.NO_SKIP_MASK`.) |
 | **[SMOKE-TEST] “Smoke” tests in test suite** | Often fake proof with softer branding. |
 | **[HELPER-PATCH] Helper tests after review pressure** | Patch-shaped proof, not behavior proof. |
